@@ -9,9 +9,13 @@ public class On2O1_SortingPlusTwoPointers_OppositeDirectionPointers_V2 {
         Arrays.sort(nums);
         //-4, -1, -1, 0, 1, 2
         List<List<Integer>> listOfList = new ArrayList<>();
-        for(int i =0; i< nums.length; i++) {
+        for(int i =0; i< nums.length-2; i++) {
             if (i > 0 && nums[i] == nums[i - 1]) {
                 continue;
+            }
+            // Early termination (Because the array is sorted, no valid triplet can exist once the fixed element becomes positive.)
+            if (nums[i] > 0) {
+                break;
             }
             int l=i+1;
             int r = nums.length-1;
@@ -22,13 +26,6 @@ public class On2O1_SortingPlusTwoPointers_OppositeDirectionPointers_V2 {
                 } else if (nums[l]+nums[r]>target) {
                     r--;
                 } else {
-                    //skip duplicates both sides
-                    while (l < r && nums[l] == nums[l + 1]) {
-                        l++;
-                    }
-                    while (l < r && nums[r] == nums[r - 1]) {
-                        r--;
-                    }
                     List<Integer> list = new ArrayList<>();
                     list.add(nums[i]);
                     list.add(nums[l]);
@@ -36,6 +33,13 @@ public class On2O1_SortingPlusTwoPointers_OppositeDirectionPointers_V2 {
                     listOfList.add(list);
                     l++;
                     r--;
+                    // Skip duplicates
+                    while (l < r && nums[l] == nums[l - 1]) {
+                        l++;
+                    }
+                    while (l < r && nums[r] == nums[r + 1]) {
+                        r--;
+                    }
                 }
             }
         }
