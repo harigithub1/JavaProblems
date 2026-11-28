@@ -10,6 +10,7 @@ public class On2O1_SortingPlusTwoPointers_OppositeDirectionPointers_V2 {
         //-4, -1, -1, 0, 1, 2
         List<List<Integer>> listOfList = new ArrayList<>();
         for(int i =0; i< nums.length-2; i++) {
+            // This condition skips duplicate values for the fixed pointer i.
             if (i > 0 && nums[i] == nums[i - 1]) {
                 continue;
             }
