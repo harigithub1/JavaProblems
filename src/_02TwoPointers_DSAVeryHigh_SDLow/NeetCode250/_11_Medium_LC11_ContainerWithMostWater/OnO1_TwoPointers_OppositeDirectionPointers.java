@@ -6,9 +6,9 @@ public class OnO1_TwoPointers_OppositeDirectionPointers {
         int r = heights.length - 1;
         int maxArea = 0;
         while (l < r) {
-            int w = r - l;
-            int h = Math.min(heights[l], heights[r]);
-            maxArea = Math.max(maxArea, w * h);
+            int width = r - l;
+            int length = Math.min(heights[l], heights[r]);
+            maxArea = Math.max(maxArea, length*width);
             if (heights[l] < heights[r]) {
                 l++;
             } else {

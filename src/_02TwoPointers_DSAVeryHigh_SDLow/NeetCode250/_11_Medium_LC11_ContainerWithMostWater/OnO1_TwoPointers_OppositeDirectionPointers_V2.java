@@ -4,23 +4,22 @@ public class OnO1_TwoPointers_OppositeDirectionPointers_V2 {
     public static int maxArea(int[] nums) {
         int l = 0;
         int r = nums.length - 1;
-        int area = 0;
+        int maxArea = 0;
         while (l < r) {
-            int h;
-            int w = r - l;
+            int length;
             if (nums[l] < nums[r]) {
-                h = nums[l];
+                length = nums[l];
             } else {
-                h = nums[r];
+                length = nums[r];
             }
-            area = Math.max(area, w * h);
+            maxArea = Math.max(maxArea, length * (r - l)); //r - l is width
             if (nums[l] < nums[r]) {
                 l++;
             } else {
                 r--;
             }
         }
-        return area;
+        return maxArea;
     }
 
     public static void main(String[] args) {
