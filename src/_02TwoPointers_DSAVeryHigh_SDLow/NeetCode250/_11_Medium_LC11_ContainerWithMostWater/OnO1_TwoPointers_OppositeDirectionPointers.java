@@ -1,15 +1,22 @@
 package _02TwoPointers_DSAVeryHigh_SDLow.NeetCode250._11_Medium_LC11_ContainerWithMostWater;
 
 public class OnO1_TwoPointers_OppositeDirectionPointers {
-    public static int maxArea(int[] heights) {
+    public static int maxArea(int[] nums) {
         int l = 0;
-        int r = heights.length - 1;
+        int r = nums.length - 1;
         int maxArea = 0;
         while (l < r) {
-            int width = r - l;
-            int length = Math.min(heights[l], heights[r]);
-            maxArea = Math.max(maxArea, length*width);
-            if (heights[l] < heights[r]) {
+
+            int length;
+            if (nums[l] < nums[r]) {
+                length = nums[l];
+            } else {
+                length = nums[r];
+            }
+            // or we can use: int length = Math.min(heights[l], heights[r]);
+
+            maxArea = Math.max(maxArea, length * (r - l)); //r - l is width
+            if (nums[l] < nums[r]) {
                 l++;
             } else {
                 r--;
