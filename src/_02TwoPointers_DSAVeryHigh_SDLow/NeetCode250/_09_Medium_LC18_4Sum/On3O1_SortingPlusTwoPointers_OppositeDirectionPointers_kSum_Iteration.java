@@ -6,9 +6,9 @@ import java.util.List;
 
 public class On3O1_SortingPlusTwoPointers_OppositeDirectionPointers_kSum_Iteration {
     public static List<List<Integer>> fourSum(int[] nums, int target) {
-        List<List<Integer>> res = new ArrayList<>();
+        List<List<Integer>> listOfList = new ArrayList<>();
         if (nums == null || nums.length < 4) {
-            return res;
+            return listOfList;
         }
         Arrays.sort(nums);
         for (int i = 0; i < nums.length - 3; i++) {
@@ -25,20 +25,19 @@ public class On3O1_SortingPlusTwoPointers_OppositeDirectionPointers_kSum_Iterati
                 int l = j + 1;
                 int r = nums.length - 1;
                 while (l < r) {
-                    long sum = (long) nums[i] + nums[j] + nums[l] + nums[r];
-                    if (sum == target) {
-                        res.add(Arrays.asList(
+                    if ((long) nums[i] + nums[j] + nums[l] + nums[r] == target) {
+                        listOfList.add(Arrays.asList(
                                 nums[i], nums[j], nums[l], nums[r]));
-                        //skip duplicates both sides
-                        while (l < r && nums[l] == nums[l + 1]) {
-                            l++;
-                        }
-                        while (l < r && nums[r] == nums[r - 1]) {
-                            r--;
-                        }
                         l++;
                         r--;
-                    } else if (sum < target) {
+                        // Skip duplicates
+                        while (l < r && nums[l] == nums[l - 1]) {
+                            l++;
+                        }
+                        while (l < r && nums[r] == nums[r + 1]) {
+                            r--;
+                        }
+                    } else if ((long) nums[i] + nums[j] + nums[l] + nums[r] < target) {
                         l++;
                     } else {
                         r--;
@@ -46,7 +45,7 @@ public class On3O1_SortingPlusTwoPointers_OppositeDirectionPointers_kSum_Iterati
                 }
             }
         }
-        return res;
+        return listOfList;
     }
 
     public static void main(String[] args) {
