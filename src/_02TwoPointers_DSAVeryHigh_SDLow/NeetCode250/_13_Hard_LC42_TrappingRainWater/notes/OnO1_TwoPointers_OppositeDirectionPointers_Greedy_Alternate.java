@@ -1,6 +1,6 @@
-package _02TwoPointers_DSAVeryHigh_SDLow.NeetCode250._13_Hard_LC42_TrappingRainWater;
+package _02TwoPointers_DSAVeryHigh_SDLow.NeetCode250._13_Hard_LC42_TrappingRainWater.notes;
 
-public class OnO1_TwoPointers_OppositeDirectionPointers_Greedy_V1 {
+public class OnO1_TwoPointers_OppositeDirectionPointers_Greedy_Alternate {
     public static int noOfUnitsOfWaterTrapped(int[] nums) {
         int l = 0;
         int r = nums.length - 1;
