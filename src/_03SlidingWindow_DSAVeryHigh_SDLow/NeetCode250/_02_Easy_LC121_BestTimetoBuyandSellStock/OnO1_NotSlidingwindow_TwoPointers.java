@@ -1,12 +1,13 @@
 package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._02_Easy_LC121_BestTimetoBuyandSellStock;
 
 public class OnO1_NotSlidingwindow_TwoPointers {
-    public static int maxProfit(int[] prices) {
+    //Neetcode
+    public static int maxProfit(int[] nums) {
         int left = 0;
         int maxProfit = 0;
-        for (int currIdx = 1; currIdx < prices.length; currIdx++) {
-            if (prices[left] < prices[currIdx]) {
-                maxProfit = Math.max(maxProfit, prices[currIdx] - prices[left]);
+        for (int currIdx = 1; currIdx < nums.length; currIdx++) {
+            if (nums[left] < nums[currIdx]) {
+                maxProfit = Math.max(maxProfit, nums[currIdx] - nums[left]);
             } else {
                 left = currIdx;
                 // or we can do left++ too instead of left = currIdx;

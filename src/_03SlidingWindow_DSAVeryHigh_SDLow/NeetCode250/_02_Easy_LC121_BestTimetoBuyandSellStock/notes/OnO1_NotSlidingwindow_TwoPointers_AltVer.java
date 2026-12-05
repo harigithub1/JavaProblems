@@ -1,4 +1,4 @@
-package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._02_Easy_LC121_BestTimetoBuyandSellStock;
+package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._02_Easy_LC121_BestTimetoBuyandSellStock.notes;
 
 public class OnO1_NotSlidingwindow_TwoPointers_AltVer {
     public static int maxProfit(int[] prices) {
