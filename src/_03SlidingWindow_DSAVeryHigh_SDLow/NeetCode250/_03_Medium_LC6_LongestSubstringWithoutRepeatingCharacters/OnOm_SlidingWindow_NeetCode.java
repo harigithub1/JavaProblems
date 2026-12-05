@@ -10,7 +10,11 @@ public class OnOm_SlidingWindow_NeetCode {
         int maxLength = 0;
         for (int currIdx = 0; currIdx <= s.length()-1; currIdx++) {
             while (set.contains(s.charAt(currIdx))) {
-                //why does set.remove(s.charAt(left)) work? Because you're not removing based on the Set's index. You're using the string's index. The Set simply searches for the value 'a' and removes it.
+                /*
+                 why does set.remove(s.charAt(left)) work?
+                 Because you're not removing based on the Set's index.
+                 You're using the string's index. The Set simply searches for the value 'a' and removes it.
+                 */
                 set.remove(s.charAt(left));
                 left++;
             }
@@ -21,7 +25,7 @@ public class OnOm_SlidingWindow_NeetCode {
     }
 
     public static void main(String[] args) {
-        String s = "abcabcbb";
+        String s = "abcbdeba";
         System.out.println(lengthOfLongestSubstring(s));
     }
 }
