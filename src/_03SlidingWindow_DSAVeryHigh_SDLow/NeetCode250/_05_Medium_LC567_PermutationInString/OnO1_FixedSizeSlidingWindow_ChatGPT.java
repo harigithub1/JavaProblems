@@ -12,19 +12,18 @@ public class OnO1_FixedSizeSlidingWindow_ChatGPT {
 
     public static boolean checkInclusion(String s1, String s2) {
         int s1Freq[] = new int[26];
-        //window freq
-        int winFreq[] = new int[26];
+        int windowFreq[] = new int[26];
         int left = 0;
         for (char c : s1.toCharArray()) {
             s1Freq[c - 'a']++;
         }
         for (int currIdx = 0; currIdx < s2.length(); currIdx++) {
-            winFreq[s2.charAt(currIdx) - 'a']++;
+            windowFreq[s2.charAt(currIdx) - 'a']++;
             if (currIdx - left + 1 > s1.length()) {
-                winFreq[s2.charAt(left) - 'a']--;
+                windowFreq[s2.charAt(left) - 'a']--;
                 left++;
             }
-            if (containsPermutation(s1Freq, winFreq)) {
+            if (containsPermutation(s1Freq, windowFreq)) {
                 return true;
             }
         }
