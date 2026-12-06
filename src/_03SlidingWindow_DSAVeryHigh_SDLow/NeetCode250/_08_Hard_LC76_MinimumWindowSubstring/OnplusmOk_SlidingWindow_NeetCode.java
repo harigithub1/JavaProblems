@@ -45,11 +45,12 @@ public class OnplusmOk_SlidingWindow_NeetCode {
 
                 //Remove the leftmost character
                 //shrinking
-                windowFreqMap.put(s.charAt(left), windowFreqMap.get(s.charAt(left)) - 1);
+                char windowLeftChar = s.charAt(left);
+                windowFreqMap.put(windowLeftChar, windowFreqMap.get(windowLeftChar) - 1);
                 left++;
 
                 //Check if shrinking made the window invalid. if its invalid, have decrements and then have and need will become different and while loop will exit
-                if (tFreqMap.containsKey(s.charAt(left)) && windowFreqMap.get(s.charAt(left)) < tFreqMap.get(s.charAt(left))) {
+                if (tFreqMap.containsKey(windowLeftChar) && windowFreqMap.get(windowLeftChar) < tFreqMap.get(windowLeftChar)) {
                     have--;
                 }
             }
