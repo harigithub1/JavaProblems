@@ -2,17 +2,17 @@ package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._04_Medium_LC424_LongestR
 
 public class OnO1_SlidingWindow_chatGPT {
     public static int characterReplacement(String s, int k) {
-        int[] freq = new int[26];
+        int[] freqArr = new int[26];
         int left = 0;
         int maxFreq = 0;
         int maxLength = 0;
         for (int currIdx = 0; currIdx < s.length(); currIdx++) {
-            freq[s.charAt(currIdx) - 'A']++;
-            maxFreq = Math.max(maxFreq, freq[s.charAt(currIdx) - 'A']);
+            freqArr[s.charAt(currIdx) - 'A']++;
+            maxFreq = Math.max(maxFreq, freqArr[s.charAt(currIdx) - 'A']);
 
             // currIdx - left + 1 - maxFreq => Characters that must be replaced
             if (currIdx - left + 1 - maxFreq > k) {
-                freq[s.charAt(left) - 'A']--;
+                freqArr[s.charAt(left) - 'A']--;
                 left++;
             }
             maxLength = Math.max(maxLength, currIdx - left + 1);
