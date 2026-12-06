@@ -6,10 +6,10 @@ public class OnO1_SlidingWindow_Neetcode {
         int sum = 0;
         int minCount = Integer.MAX_VALUE;
         for (int currIdx = 0; currIdx < nums.length; currIdx++) {
-            sum += nums[currIdx];
+            sum = sum + nums[currIdx];
             while (sum >= target) {
                 minCount = Math.min(currIdx - left + 1, minCount);
-                sum -= nums[left];
+                sum = sum - nums[left];
                 left++;
             }
         }
