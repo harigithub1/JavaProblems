@@ -1,4 +1,4 @@
-package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._04_Medium_LC424_LongestRepeatingCharacterReplacement;
+package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._04_Medium_LC424_LongestRepeatingCharacterReplacement.notes;
 
 import java.util.HashMap;
 

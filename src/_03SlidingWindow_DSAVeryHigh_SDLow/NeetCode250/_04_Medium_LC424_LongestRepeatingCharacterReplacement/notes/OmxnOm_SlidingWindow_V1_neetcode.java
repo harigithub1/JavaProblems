@@ -1,4 +1,4 @@
-package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._04_Medium_LC424_LongestRepeatingCharacterReplacement;
+package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._04_Medium_LC424_LongestRepeatingCharacterReplacement.notes;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -13,8 +13,8 @@ public class OmxnOm_SlidingWindow_V1_neetcode {
         }
         //for each unique character
         for (char c : set) {
-            int count = 0, l = 0;
-            // here variable right is current index
+            int count = 0;
+            int left = 0;
             for (int currIdx = 0; currIdx < s.length(); currIdx++) {
                 if (s.charAt(currIdx) == c) {
                     count++;
@@ -24,13 +24,13 @@ public class OmxnOm_SlidingWindow_V1_neetcode {
                 // "(currIdx - l + 1) - count" means window size - number of A's
                 // "(currIdx - l + 1) - count" means window size - number of A's in next for each iteration
                 //(currIdx - l + 1) - count > k : The number of characters I need to replace to turn this entire window into c is greater than the number of replacements I'm allowed (k)
-                while ((currIdx - l + 1) - count > k) {
-                    if (s.charAt(l) == c) {
+                while ((currIdx - left + 1) - count > k) {
+                    if (s.charAt(left) == c) {
                         count--;
                     }
-                    l++;
+                    left++;
                 }
-                maxLength = Math.max(maxLength, currIdx - l + 1);
+                maxLength = Math.max(maxLength, currIdx - left + 1);
             }
         }
         return maxLength;
