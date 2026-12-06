@@ -7,10 +7,11 @@ public class OnplusmOk_SlidingWindow_NeetCode {
     public static String minWindowSubString(String s, String t) {
         if (t.isEmpty()) return "";
         Map<Character, Integer> tFreqMap = new HashMap<>();
-        Map<Character, Integer> windowFreqMap = new HashMap<>();
         for (char c : t.toCharArray()) {
             tFreqMap.put(c, tFreqMap.getOrDefault(c, 0) + 1);
         }
+
+        Map<Character, Integer> windowFreqMap = new HashMap<>();
         int need = tFreqMap.size(); //How many distinct characters do I need to satisfy?
         int have = 0; //How many distinct required characters have I currently satisfied?
 
@@ -21,7 +22,6 @@ public class OnplusmOk_SlidingWindow_NeetCode {
          */
         int[] res = {-1, -1};
         int minLength = Integer.MAX_VALUE; //minLength is the smallest valid window length found so far.
-
         int left = 0;
         for (int currIdx = 0; currIdx < s.length(); currIdx++) {
             windowFreqMap.put(s.charAt(currIdx), windowFreqMap.getOrDefault(s.charAt(currIdx), 0) + 1);
@@ -50,6 +50,7 @@ public class OnplusmOk_SlidingWindow_NeetCode {
                 left++;
 
                 //Check if shrinking made the window invalid. if its invalid, have decrements and then have and need will become different and while loop will exit
+                //here if t has no duplicate values then we can write the second condition as : windowFreqMap.get(windowLeftChar) < 1
                 if (tFreqMap.containsKey(windowLeftChar) && windowFreqMap.get(windowLeftChar) < tFreqMap.get(windowLeftChar)) {
                     have--;
                 }
