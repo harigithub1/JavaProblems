@@ -3,6 +3,7 @@ package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._03_Easy_LC374_GuessNumberH
 public class OlognO1_BinarySearch_SearchSpaceReduction {
     // Secret number
     static int secret = 6;
+
     // Guess API implementation
     public static int guess(int num) {
         if (num > secret) {
@@ -20,11 +21,10 @@ public class OlognO1_BinarySearch_SearchSpaceReduction {
         int right = n;
         while (left <= right) {
             int mid = left + (right - left) / 2;
-            int result = guess(mid);
-            if (result == -1) { // or we can use if (result < 0)
-                right = mid - 1;
-            } else if((result == 1) ){ // or we can use if (result > 0)
+            if ((guess(mid) == 1)) { // or we can use if (0 < guess(mid))
                 left = mid + 1;
+            } else if (guess(mid) == -1) { // or we can use if (0 > guess(mid))
+                right = mid - 1;
             } else {
                 return mid;
             }
