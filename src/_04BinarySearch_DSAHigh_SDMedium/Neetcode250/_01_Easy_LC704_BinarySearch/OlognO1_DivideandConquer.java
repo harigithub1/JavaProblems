@@ -1,4 +1,4 @@
-package _04BinarySearch_DSAHigh_SDMedium;
+package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._01_Easy_LC704_BinarySearch;
 
 public class OlognO1_DivideandConquer {
     public static int search(int[] nums, int target) {
@@ -6,12 +6,12 @@ public class OlognO1_DivideandConquer {
         int right = nums.length - 1;
         while (left <= right) {
             int mid = left + (right - left) / 2; // avoids overflow
-            if (nums[mid] == target) {
-                return mid;
-            } else if (nums[mid] < target) {
+            if (nums[mid] < target) {
                 left = mid + 1;   // search right half
-            } else {
+            } else if (nums[mid] > target) {
                 right = mid - 1;  // search left half
+            } else {
+                return mid;
             }
         }
         return -1; // target not found
@@ -23,6 +23,3 @@ public class OlognO1_DivideandConquer {
         System.out.println(search(nums, target));
     }
 }
-/**
- * Pattern: Divide and Conquer
- */
