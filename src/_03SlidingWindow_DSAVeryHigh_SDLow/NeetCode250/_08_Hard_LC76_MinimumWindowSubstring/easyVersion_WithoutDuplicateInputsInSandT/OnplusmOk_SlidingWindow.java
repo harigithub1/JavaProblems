@@ -1,4 +1,4 @@
-package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._08_Hard_LC76_MinimumWindowSubstring.EasyVersion_WithoutDuplicateInputsInSandT;
+package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._08_Hard_LC76_MinimumWindowSubstring.easyVersion_WithoutDuplicateInputsInSandT;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -13,8 +13,12 @@ public class OnplusmOk_SlidingWindow_NeetCode {
         Map<Character, Integer> windowFreqMap = new HashMap<>();
         int need = tFreqMap.size(); //How many distinct characters do I need to satisfy?
         int have = 0; //How many distinct required characters have I currently satisfied?
-        int[] res = {-1, -1}; //res stores: res[0] → start index, res[1] → end index
         int minLength = Integer.MAX_VALUE; //minLength is the smallest valid window length found so far.
+
+        // Store the smallest valid window
+        int minStart = 0;
+        int minEnd = 0;
+
         int left = 0;
         for (int currIdx = 0; currIdx < s.length(); currIdx++) {
             windowFreqMap.put(s.charAt(currIdx), windowFreqMap.getOrDefault(s.charAt(currIdx), 0) + 1);
@@ -32,8 +36,8 @@ public class OnplusmOk_SlidingWindow_NeetCode {
                 if ((currIdx - left + 1) < minLength) {
                     minLength = currIdx - left + 1;
                     //Because the final answer is a substring of s, and knowing only its length isn't enough to know which characters to return we are storing left and currIdx to return substring
-                    res[0] = left;
-                    res[1] = currIdx;
+                    minStart = left;
+                    minEnd = currIdx;
                 }
 
                 //Remove the leftmost character
@@ -49,7 +53,7 @@ public class OnplusmOk_SlidingWindow_NeetCode {
                 }
             }
         }
-        return minLength == Integer.MAX_VALUE ? "" : s.substring(res[0], res[1] + 1);
+        return minLength == Integer.MAX_VALUE ? "" : s.substring(minStart, minEnd + 1);
     }
 
     public static void main(String[] args) {
