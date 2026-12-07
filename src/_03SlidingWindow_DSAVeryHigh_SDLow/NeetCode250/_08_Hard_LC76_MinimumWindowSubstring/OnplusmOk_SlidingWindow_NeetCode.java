@@ -10,17 +10,10 @@ public class OnplusmOk_SlidingWindow_NeetCode {
         for (char c : t.toCharArray()) {
             tFreqMap.put(c, tFreqMap.getOrDefault(c, 0) + 1);
         }
-
         Map<Character, Integer> windowFreqMap = new HashMap<>();
         int need = tFreqMap.size(); //How many distinct characters do I need to satisfy?
         int have = 0; //How many distinct required characters have I currently satisfied?
-
-        /*
-        res stores:
-        res[0] → start index
-        res[1] → end index
-         */
-        int[] res = {-1, -1};
+        int[] res = {-1, -1}; //res stores: res[0] → start index, res[1] → end index
         int minLength = Integer.MAX_VALUE; //minLength is the smallest valid window length found so far.
         int left = 0;
         for (int currIdx = 0; currIdx < s.length(); currIdx++) {
@@ -45,13 +38,13 @@ public class OnplusmOk_SlidingWindow_NeetCode {
 
                 //Remove the leftmost character
                 //shrinking
-                char windowLeftChar = s.charAt(left);
-                windowFreqMap.put(windowLeftChar, windowFreqMap.get(windowLeftChar) - 1);
+                char leftChar = s.charAt(left);
+                windowFreqMap.put(leftChar, windowFreqMap.get(leftChar) - 1);
                 left++;
 
-                //Check if shrinking made the window invalid. if its invalid, have decrements and then have and need will become different and while loop will exit
-                //here if t has no duplicate values then we can write the second condition as : windowFreqMap.get(windowLeftChar) < 1
-                if (tFreqMap.containsKey(windowLeftChar) && windowFreqMap.get(windowLeftChar) < tFreqMap.get(windowLeftChar)) {
+                //Check if shrinking made the window invalid. If its invalid, 'have' decrements and then 'have' and 'need' will become different and while loop will exit
+                    //here if t has no duplicate values then we can write the second condition as : windowFreqMap.get(leftChar) < 1
+                if (tFreqMap.containsKey(leftChar) && windowFreqMap.get(leftChar) < tFreqMap.get(leftChar)) {
                     have--;
                 }
             }
