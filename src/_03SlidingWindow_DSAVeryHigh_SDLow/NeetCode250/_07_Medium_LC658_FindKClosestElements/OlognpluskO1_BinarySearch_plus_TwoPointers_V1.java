@@ -24,10 +24,17 @@ public class OlognpluskO1_BinarySearch_plus_TwoPointers_V1 {
         }
         int insertionPosition=left;
         // Step 2: Initialize two pointers
-        int windowLeft = insertionPosition - 1;
-        int windowRight = insertionPosition;
+        /*
+        Variable	        Original implementation
+        windowLeft =>	    Next candidate on the left
+        windowRight	=>      Next candidate on the right
+        Selected range =>	windowLeft + 1 to windowRight - 1
+        Window size	=>      windowRight - windowLeft - 1
+         */
+        int windowLeft = insertionPosition - 1; //Next candidate on the left
+        int windowRight = insertionPosition; //Next candidate on the right
         // Step 3: Expand until we select k elements
-        while (windowRight - windowLeft - 1 < k) {
+        while (windowRight - windowLeft - 1 < k) { //means: Keep expanding the window while the number of selected elements is less than k.
             if (windowLeft < 0) {
                 windowRight++; //This expands the window to the right. If the left side is exhausted, expand right.
             } else if (windowRight >= nums.length) {
