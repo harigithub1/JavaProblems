@@ -4,37 +4,38 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OlognpluskO1_BinarySearch_plus_TwoPointers_V1 {
-    public static List<Integer> findClosestElements(int[] arr, int k, int x) {
-        // Step 1: Find insertion position
-        int low = 0;
-        int high = arr.length;
-        while (low < high) {
-            int mid = low + (high - low) / 2;
-            if (arr[mid] < x) {
-                low = mid + 1;
+    public static List<Integer> findClosestElements(int[] nums, int k, int x) {
+        // Step 1: Find insertion position, the insertion position is the final value of left after the Binary Search loop terminates.
+        int left = 0;
+        int right = nums.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2; // {1, 2, 3, 4, 5}, mid index mid=2, x=3, k=4
+            if (nums[mid] < x) {
+                left = mid + 1;
             } else {
-                high = mid;
+                right = mid - 1;
             }
         }
+        int insertionPosition=left;
         // Step 2: Initialize two pointers
-        int left = low - 1;
-        int right = low;
+        int windowLeft = insertionPosition - 1;
+        int windowRight = insertionPosition;
         // Step 3: Expand until we select k elements
-        while (right - left - 1 < k) {
-            if (left < 0) {
-                right++;
-            } else if (right >= arr.length) {
-                left--;
-            } else if (x - arr[left] <= arr[right] - x) {
-                left--;
+        while (windowRight - windowLeft - 1 < k) {
+            if (windowLeft < 0) {
+                windowRight++;
+            } else if (windowRight >= nums.length) {
+                windowLeft--;
+            } else if (x - nums[windowLeft] <= nums[windowRight] - x) {
+                windowLeft--;
             } else {
-                right++;
+                windowRight++;
             }
         }
         // Step 4: Build result
         List<Integer> result = new ArrayList<>();
-        for (int i = left + 1; i < right; i++) {
-            result.add(arr[i]);
+        for (int i = windowLeft + 1; i < windowRight; i++) {
+            result.add(nums[i]);
         }
         return result;
     }
