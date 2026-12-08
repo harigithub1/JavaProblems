@@ -6,6 +6,12 @@ import java.util.List;
 public class OlognpluskO1_BinarySearch_plus_TwoPointers_V1 {
     public static List<Integer> findClosestElements(int[] nums, int k, int x) {
         // Step 1: Find insertion position, the insertion position is the final value of left after the Binary Search loop terminates.
+        /*
+        At termination:
+            - right points to the last element smaller than x.
+            - left points to the first element greater than or equal to x.
+            That's why left represents the lower bound (insertion position).
+         */
         int left = 0;
         int right = nums.length - 1;
         while (left <= right) {
@@ -23,11 +29,11 @@ public class OlognpluskO1_BinarySearch_plus_TwoPointers_V1 {
         // Step 3: Expand until we select k elements
         while (windowRight - windowLeft - 1 < k) {
             if (windowLeft < 0) {
-                windowRight++;
+                windowRight++; //This expands the window to the right. If the left side is exhausted, expand right.
             } else if (windowRight >= nums.length) {
-                windowLeft--;
+                windowLeft--; //This expands the window to the left. Otherwise, if the right side is exhausted, expand left.
             } else if (x - nums[windowLeft] <= nums[windowRight] - x) {
-                windowLeft--;
+                windowLeft--; //Why left? Because when distances are equal, the problem requires choosing the smaller element.
             } else {
                 windowRight++;
             }
