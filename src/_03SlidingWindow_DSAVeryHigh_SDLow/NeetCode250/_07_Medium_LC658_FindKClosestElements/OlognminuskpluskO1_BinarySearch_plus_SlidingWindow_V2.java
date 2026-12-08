@@ -3,7 +3,7 @@ package _03SlidingWindow_DSAVeryHigh_SDLow.NeetCode250._07_Medium_LC658_FindKClo
 import java.util.ArrayList;
 import java.util.List;
 
-public class OlognminuskpluskO1_BinarySearch_plus_SlidingWindow {
+public class OlognminuskpluskO1_BinarySearch_plus_SlidingWindow_V2 {
     /*
     Time: O(log(n-k) + k)
     Auxiliary space: O(1) (excluding the result list, which takes O(k)).
