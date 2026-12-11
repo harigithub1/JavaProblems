@@ -16,8 +16,8 @@ public class OnplusmOk_SlidingWindow_NeetCode {
         int minLength = Integer.MAX_VALUE; //minLength is the smallest valid window length found so far.
 
         // Store the smallest valid window
-        int minStart = 0;
-        int minEnd = 0;
+        int minLeftIdx = 0;
+        int minRightIdx = 0;
 
         int left = 0;
         for (int currIdx = 0; currIdx < s.length(); currIdx++) {
@@ -36,8 +36,8 @@ public class OnplusmOk_SlidingWindow_NeetCode {
                 if ((currIdx - left + 1) < minLength) {
                     minLength = currIdx - left + 1;
                     //Because the final answer is a substring of s, and knowing only its length isn't enough to know which characters to return we are storing left and currIdx to return substring
-                    minStart = left;
-                    minEnd = currIdx;
+                    minLeftIdx = left;
+                    minRightIdx = currIdx;
                 }
 
                 //Remove the leftmost character
@@ -53,7 +53,7 @@ public class OnplusmOk_SlidingWindow_NeetCode {
                 }
             }
         }
-        return minLength == Integer.MAX_VALUE ? "" : s.substring(minStart, minEnd + 1);
+        return minLength == Integer.MAX_VALUE ? "" : s.substring(minLeftIdx, minRightIdx + 1);
     }
 
     public static void main(String[] args) {
