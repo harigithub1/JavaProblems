@@ -6,7 +6,7 @@ import java.util.List;
 public class OlognpluskO1_BinarySearch_plus_TwoPointers_V1 {
 
     // Find insertion position using Binary Search
-    public static int findInsertionPosition(int[] nums, int x) {
+/*    public static int getInsertionPositionIndex(int[] nums, int x) {
         int left = 0;
         int right = nums.length - 1;
         while (left <= right) {
@@ -18,19 +18,36 @@ public class OlognpluskO1_BinarySearch_plus_TwoPointers_V1 {
             }
         }
         return left;
+    }*/
+    public static int getInsertionPositionIndex(int[] nums, int target) {
+        int left = 0;
+        int right = nums.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] < target) {
+                left = mid + 1;
+            } else if (nums[mid] > target) {
+                right = mid - 1;
+            } else {
+                return mid;
+            }
+        }
+        return left;
     }
 
     public static List<Integer> findClosestElements(int[] nums, int k, int x) {
         // Step 1: Find insertion position
-        int insertionPosition = findInsertionPosition(nums, x);
+        int insertionPositionIndex = getInsertionPositionIndex(nums, x);
 
         // Step 2: Initialize two pointers
-        int windowLeft = insertionPosition - 1;
-        int windowRight = insertionPosition;
+        int windowLeft = insertionPositionIndex - 1;
+        int windowRight = insertionPositionIndex;
 
         // Step 3: Expand until we select k elements
         while (windowRight - windowLeft - 1 < k) {
             if (windowLeft < 0) { // edge case
+
+                //Important: here we are doing right index ++ because we are expanding. usually we do right-- while shrinking
                 windowRight++;
             } else if (windowRight >= nums.length) { // edge case
                 windowLeft--;
