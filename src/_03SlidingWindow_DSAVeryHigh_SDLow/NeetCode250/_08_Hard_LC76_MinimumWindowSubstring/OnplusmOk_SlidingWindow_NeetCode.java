@@ -10,21 +10,19 @@ public class OnplusmOk_SlidingWindow_NeetCode {
         for (char c : t.toCharArray()) {
             tFreqMap.put(c, tFreqMap.getOrDefault(c, 0) + 1);
         }
-        Map<Character, Integer> windowFreqMap = new HashMap<>();
+        Map<Character, Integer> winFreqMap = new HashMap<>();
         int need = tFreqMap.size(); //How many distinct characters do I need to satisfy?
         int have = 0; //How many distinct required characters have I currently satisfied?
         int minLength = Integer.MAX_VALUE; //minLength is the smallest valid window length found so far.
-
         // Store the smallest valid window
         int minLeftIdx = 0;
         int minRightIdx = 0;
-
         int left = 0;
         for (int currIdx = 0; currIdx < s.length(); currIdx++) {
-            windowFreqMap.put(s.charAt(currIdx), windowFreqMap.getOrDefault(s.charAt(currIdx), 0) + 1);
+            winFreqMap.put(s.charAt(currIdx), winFreqMap.getOrDefault(s.charAt(currIdx), 0) + 1);
 
-            // here windowFreqMap.get(s.charAt(currIdx)).equals(tFreqMap.get(s.charAt(currIdx))) is used to handle edge case of duplicate characters in t
-            if (tFreqMap.containsKey(s.charAt(currIdx)) && windowFreqMap.get(s.charAt(currIdx)).equals(tFreqMap.get(s.charAt(currIdx)))) {
+            // here winFreqMap.get(s.charAt(currIdx)).equals(tFreqMap.get(s.charAt(currIdx))) is used to handle edge case of duplicate characters in t
+            if (tFreqMap.containsKey(s.charAt(currIdx)) && winFreqMap.get(s.charAt(currIdx)).equals(tFreqMap.get(s.charAt(currIdx)))) {
                 have++;
             }
 
@@ -32,7 +30,7 @@ public class OnplusmOk_SlidingWindow_NeetCode {
             while (have == need) {
                 //Now we want to make it smaller.
 
-                //save the current valid windowFreqMap
+                //save the current valid winFreqMap
                 if ((currIdx - left + 1) < minLength) {
                     minLength = currIdx - left + 1;
                     //Because the final answer is a substring of s, and knowing only its length isn't enough to know which characters to return we are storing left and currIdx to return substring
@@ -40,17 +38,16 @@ public class OnplusmOk_SlidingWindow_NeetCode {
                     minRightIdx = currIdx;
                 }
 
-                //Remove the leftmost character
-                //shrinking
-                char leftChar = s.charAt(left);
-                windowFreqMap.put(leftChar, windowFreqMap.get(leftChar) - 1);
-                left++;
-
-                //Check if shrinking made the window invalid. If its invalid, 'have' decrements and then 'have' and 'need' will become different and while loop will exit
-                    //here if t has no duplicate values then we can write the second condition as : windowFreqMap.get(leftChar) < 1
-                if (tFreqMap.containsKey(leftChar) && windowFreqMap.get(leftChar) < tFreqMap.get(leftChar)) {
+                // If the leftmost character is required by t and its current window
+                // frequency is equal to the required frequency, removing it will make
+                // its frequency insufficient. Therefore, decrement have.
+                if(tFreqMap.containsKey(s.charAt(left))&&winFreqMap.get(s.charAt(left))<=tFreqMap.get(s.charAt(left))){
                     have--;
                 }
+                // Remove the leftmost character from the current window.
+                winFreqMap.put(s.charAt(left),winFreqMap.get(s.charAt(left))-1);
+                // Move the left boundary forward to shrink the window.
+                left++;
             }
         }
         return minLength == Integer.MAX_VALUE ? "" : s.substring(minLeftIdx, minRightIdx + 1);
