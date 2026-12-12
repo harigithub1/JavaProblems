@@ -1,6 +1,6 @@
 package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._04_Easy_LC69_SqrtX;
 
-public class OxO1_BinarySearch_LastTruePattern {
+public class OnO1_BinarySearch_LastTruePattern {
     public static int mySqrt(int x) {
         int left = 0;
         int right = x;
