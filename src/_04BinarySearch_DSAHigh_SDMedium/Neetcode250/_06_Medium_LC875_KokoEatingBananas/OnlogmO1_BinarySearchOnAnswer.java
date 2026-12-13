@@ -11,20 +11,24 @@ public class OnlogmO1_BinarySearchOnAnswer {
         int result = right;
         while (left <= right) {
             int mid = left + (right - left) / 2;
-            int hours = 0;
-            // Calculate total hours at speed mid
+            int totalHours = 0;
+            // Calculate total totalHours at speed mid
             for (int pile : piles) {
-//                hours = hours + (int) Math.ceil((double) pile / mid);
-                hours = hours + pile / mid;
+                // totalHours = totalHours + (int) Math.ceil((double) pile / mid);
+                // totalHours += (pile + (long) mid - 1) / mid;
+                totalHours = totalHours + pile / mid;
                 if (pile % mid != 0) {
-                    hours++;
+                    totalHours++;
                 }
             }
-            if (hours <= h) {
+            if (totalHours < h) {
                 result = mid;
                 right = mid - 1;
-            } else {
+            } else if(totalHours > h) {
                 left = mid + 1;
+            } else {
+                result = mid;
+                right = mid - 1;
             }
         }
         return result;
