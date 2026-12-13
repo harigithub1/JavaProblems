@@ -35,7 +35,7 @@ public class OnlogmO1_BinarySearchOnAnswer {
     }
 
     public static void main(String[] args) {
-        int[] piles = {3, 6, 7, 11};
+        int[] piles = {3, 6, 7, 13};
         int h = 8;
         System.out.println(minEatingSpeed(piles, h));
     }
