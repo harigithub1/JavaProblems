@@ -9,23 +9,22 @@ public class OnlogsO1_BinarySearchOnAnswer {
         int right = 0;
         // Minimum capacity = maximum package weight
         // Maximum capacity = sum of all package weights
-        for (int weight : weights) {
-            left = Math.max(left, weight);
-            right = right + weight;
+        for (int w : weights) {
+            left = Math.max(left, w);
+            right = right + w;
         }
         int result = right;
-        // {10,11,12,13,..........55}
+        // 5 6 7 8 9 10 11 12 13 14 15 initially
         while (left <= right) {
-            int mid = left + (right - left) / 2;
-            // {10,11,12,13,....32,......55}  mid is 32 in first iteration
+            int mid = left + (right - left) / 2; //mid=10 initially
             int requiredDays = 1; // Number of days required to ship all packages.
             int currentLoad = 0; // Total weight loaded onto the ship for the current day.
-            for (int weight : weights) {
-                if (currentLoad + weight > mid) {
+            for (int w : weights) {
+                if (currentLoad + w > mid) {
                     requiredDays++;
                     currentLoad = 0;
                 }
-                currentLoad = currentLoad + weight;
+                currentLoad = currentLoad + w;
             }
             if (requiredDays < days) {
                 result = mid;
