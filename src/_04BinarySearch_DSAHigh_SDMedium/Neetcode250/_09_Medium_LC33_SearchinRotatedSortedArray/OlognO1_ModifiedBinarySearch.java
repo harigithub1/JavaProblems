@@ -13,9 +13,9 @@ public class OlognO1_ModifiedBinarySearch {
             }
 
             // Step 2: Identify which half is sorted
-            // If nums[left] <= nums[mid], the LEFT half is sorted.
+            // If nums[left] < nums[mid], the LEFT half is sorted.
             // Because there is no rotation point between left and mid.
-            if (nums[left] <= nums[mid]) {
+            if (nums[left] < nums[mid]) {
 
                 // Step 3: Check whether the target belongs to the sorted LEFT half.
                 //
@@ -62,13 +62,13 @@ public class OlognO1_ModifiedBinarySearch {
 
 
     public static void main(String[] args) {
-//        // Input 1: Left half is sorted, target belongs to left half
-//        int[] nums = {4, 5, 6, 7, 8, 9, 0, 1, 2};
-//        int target = 5;
-
-        // Input 2: Right half is sorted, target belongs to right half
+        // Input 1: Left half is sorted, target belongs to left half
         int[] nums = {4, 5, 6, 7, 8, 9, 0, 1, 2};
-        int target = 1;
+        int target = 5;
+
+//        // Input 2: Right half is sorted, target belongs to right half
+//        int[] nums = {4, 5, 6, 7, 8, 9, 0, 1, 2};
+//        int target = 1;
 
 //        // Input 3: Right half sorted → Both pointer movements
 //        int[] nums = {7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6};
