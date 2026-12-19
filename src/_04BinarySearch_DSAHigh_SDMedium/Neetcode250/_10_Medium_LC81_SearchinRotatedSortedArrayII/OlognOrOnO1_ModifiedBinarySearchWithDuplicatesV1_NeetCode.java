@@ -21,7 +21,8 @@ public class OlognOrOnO1_ModifiedBinarySearchWithDuplicatesV1_NeetCode {
                     right = m - 1;
                 }
             } else {
-                left++;
+                //we know that nums[left] != target, Therefore, we can safely eliminate nums[left] by doing left++
+                left++; //since nums[right] could be the target we are not doing right--
             }
         }
         return false;
