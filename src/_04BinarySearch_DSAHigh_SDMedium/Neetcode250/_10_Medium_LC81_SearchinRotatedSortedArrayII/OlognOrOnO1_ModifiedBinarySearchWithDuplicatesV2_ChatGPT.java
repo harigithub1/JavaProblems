@@ -1,6 +1,6 @@
 package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._10_Medium_LC81_SearchinRotatedSortedArrayII;
 
-public class OlognOrOnO1_ModifiedBinarySearchWithDuplicates {
+public class OlognOrOnO1_ModifiedBinarySearchWithDuplicatesV2_ChatGPT {
     public static boolean search(int[] nums, int target) {
         int left = 0;
         int right = nums.length - 1;
@@ -17,6 +17,9 @@ public class OlognOrOnO1_ModifiedBinarySearchWithDuplicates {
             // So, eliminate the duplicate elements from both ends.
             // This may reduce the search space by only one element
             // on each side, resulting in O(n) in the worst case.
+            /* in below if condition
+            *****Our objective is to identify at least one sorted half. Duplicates within that half are perfectly fine.***
+             */
             if (nums[left] == nums[mid] &&
                     nums[mid] == nums[right]) {
                 left++;
