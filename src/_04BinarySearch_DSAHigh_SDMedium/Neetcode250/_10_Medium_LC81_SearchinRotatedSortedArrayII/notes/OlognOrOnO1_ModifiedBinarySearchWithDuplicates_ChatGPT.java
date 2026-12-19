@@ -1,6 +1,6 @@
-package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._10_Medium_LC81_SearchinRotatedSortedArrayII;
+package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._10_Medium_LC81_SearchinRotatedSortedArrayII.notes;
 
-public class OlognOrOnO1_ModifiedBinarySearchWithDuplicatesV2_ChatGPT {
+public class OlognOrOnO1_ModifiedBinarySearchWithDuplicates_ChatGPT {
     public static boolean search(int[] nums, int target) {
         int left = 0;
         int right = nums.length - 1;

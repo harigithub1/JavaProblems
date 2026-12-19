@@ -1,6 +1,6 @@
 package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._10_Medium_LC81_SearchinRotatedSortedArrayII.notes;
 
-public class OlognOrOnO1_ModifiedBinarySearchWithDuplicatesV1_NeetCode_RightMinusMinus {
+public class OlognOrOnO1_ModifiedBinarySearchWithDuplicates_NeetCode_RightMinusMinus {
     public static boolean search(int[] nums, int target) {
         int left = 0, right = nums.length - 1;
         while (left <= right) {
