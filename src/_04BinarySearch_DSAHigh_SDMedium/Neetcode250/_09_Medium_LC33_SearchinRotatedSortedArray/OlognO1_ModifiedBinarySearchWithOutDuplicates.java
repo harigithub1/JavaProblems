@@ -1,6 +1,6 @@
 package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._09_Medium_LC33_SearchinRotatedSortedArray;
 
-public class OlognO1_ModifiedBinarySearch {
+public class OlognO1_ModifiedBinarySearchWithOutDuplicates {
     public static int search(int[] nums, int target) {
         int left = 0;
         int right = nums.length - 1;
