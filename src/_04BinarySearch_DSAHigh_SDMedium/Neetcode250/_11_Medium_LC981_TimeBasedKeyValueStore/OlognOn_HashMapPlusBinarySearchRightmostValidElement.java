@@ -13,9 +13,5 @@ public class OlognOn_HashMapPlusBinarySearchRightmostValidElement {
 
         // Test get operations
         System.out.println("value: " + timeMap.get("foo", 6));
-//        System.out.println("value: " + timeMap.get("foo", 3));
-//        System.out.println("value: " + timeMap.get("foo", 4));
-//        System.out.println("value: " + timeMap.get("foo", 5));
-//        System.out.println("value: " + timeMap.get("foo", 0));
     }
 }

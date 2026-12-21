@@ -44,7 +44,7 @@ class TimeMap {
         map.get(key).add(new Pair(value, timestamp));
     }
 
-    public String get(String key, int timestamp) {
+    public String get(String key, int target) {
         if (!map.containsKey(key)) {
             return "";
         }
@@ -59,36 +59,25 @@ class TimeMap {
         int right = list.size() - 1;
 
         // Stores the best valid answer found so far.
-        // Initially empty because we may not find any valid timestamp.
+        // Initially empty because we may not find any valid target.
         String result = "";
 
-        // Binary search to find the RIGHTMOST valid timestamp.
-        // We need the largest timestamp that is <= requested timestamp.
+        // Binary search to find the RIGHTMOST valid target.
+        // We need the largest target that is <= requested target.
         while (left <= right) {
             int mid = left + (right - left) / 2;
-
-            // Check whether the middle timestamp is <= requested timestamp.
-            if (list.get(mid).timestamp <= timestamp) {
-
-                // Current timestamp is valid.
-                // Save its corresponding value as the current best answer.
+            if (list.get(mid).timestamp < target) {
                 result = list.get(mid).value;
-
-                // Search the right half because a larger valid timestamp
-                // might exist there, giving us a better answer.
                 left = mid + 1;
-            } else {
-
-                // Current timestamp is greater than the requested timestamp.
-                // It is invalid, and all timestamps to its right are also
-                // greater because the list is sorted.
-                // Therefore, search the left half.
+            } else if(list.get(mid).timestamp > target){
                 right = mid - 1;
+            } else {
+                result = list.get(mid).value;
             }
         }
 
-        // Return the value associated with the largest valid timestamp.
-        // If no valid timestamp exists, result remains "".
+        // Return the value associated with the largest valid target.
+        // If no valid target exists, result remains "".
         return result;
     }
 }
