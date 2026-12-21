@@ -1,34 +1,22 @@
 package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._12_Hard_LC410_SplitArrayLargestSum;
 
 public class OnlogSminusMplus1O1_BinarySearchOnAnswerPlusGreedy {
-    public static int splitArray(int[] nums, int k) {
-        int left = 0;
-        int right = 0;
-        // Find the search space
-        for (int num : nums) {
-            left = Math.max(left, num);
-            right += num;
-        }
-        // Binary search on the maximum allowed subarray sum
-        while (left < right) {
-            int mid = left + (right - left) / 2;
-            if (canSplit(nums, k, mid)) {
-                right = mid;
-            } else {
-                left = mid + 1;
-            }
-        }
-        return left;
-    }
 
+    /*
+    **** refer https://www.youtube.com/watch?v=bcAwHkL7A3A for explanation
+     */
     private static boolean canSplit(int[] nums, int k, int maxSum) {
-        int subarrays = 1;
+
+        //
+        // Greedy approach to check whether
+        // the array can be split using maxSum.
+        int noOfSubarrays = 1;
         int currentSum = 0;
         for (int n : nums) {
             if (currentSum + n > maxSum) {
-                subarrays++;
+                noOfSubarrays++;
                 currentSum = n;
-                if (subarrays > k) {
+                if (noOfSubarrays > k) {
                     return false;
                 }
             } else {
@@ -36,6 +24,26 @@ public class OnlogSminusMplus1O1_BinarySearchOnAnswerPlusGreedy {
             }
         }
         return true;
+    }
+
+    public static int splitArray(int[] nums, int k) {
+        int left = 0;
+        int right = 0;
+        for (int n : nums) {
+            left = Math.max(left, n);
+            right = right + n;
+        }
+        int result=-1; //Keep result = -1 instead of 0, as a general binary search practice. It makes debugging and identifying an unsuccessful search easier. though 0 is also valid.
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (canSplit(nums, k, mid)) {
+                result = mid;
+                right = mid-1;
+            } else {
+                left = mid + 1;
+            }
+        }
+        return result;
     }
 
     public static void main(String[] args) {
