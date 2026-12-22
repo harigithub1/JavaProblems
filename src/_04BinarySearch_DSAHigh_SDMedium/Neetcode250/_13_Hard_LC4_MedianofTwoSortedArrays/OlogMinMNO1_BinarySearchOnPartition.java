@@ -1,22 +1,29 @@
 package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._13_Hard_LC4_MedianofTwoSortedArrays;
 
 public class OlogMinMNO1_BinarySearchOnPartition {
+    /*
+    *** refer https://www.youtube.com/watch?v=F9c7LpRZWVQ take u forward video for explanation ***
+     */
     public static double findMedianSortedArrays(int[] nums1, int[] nums2) {
 
         // Always binary search on the smaller array
         if (nums1.length > nums2.length) {
             return findMedianSortedArrays(nums2, nums1);
         }
+
         int m = nums1.length;
         int n = nums2.length;
         int left = 0;
         int right = m;
         while (left <= right) {
+
             // Partition position in nums1
             int partition1 = left + (right - left) / 2;
             // Partition position in nums2
             int partition2 = (m + n + 1) / 2 - partition1;
+
             // Boundary elements around partitions
+            // variable = (condition) ? valueIfTrue : valueIfFalse;
             int maxLeft1 = (partition1 == 0)
                     ? Integer.MIN_VALUE
                     : nums1[partition1 - 1];
@@ -60,8 +67,8 @@ public class OlogMinMNO1_BinarySearchOnPartition {
     }
 
     public static void main(String[] args) {
-        int[] nums1 = {1, 3};
-        int[] nums2 = {2};
+        int[] nums1 = {1, 3, 8};
+        int[] nums2 = {2, 4, 9};
         double result = findMedianSortedArrays(nums1, nums2);
         System.out.println("Median: " + result);
     }
