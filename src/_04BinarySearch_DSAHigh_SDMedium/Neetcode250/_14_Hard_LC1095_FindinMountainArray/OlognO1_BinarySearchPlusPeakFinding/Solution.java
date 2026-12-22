@@ -1,32 +1,23 @@
-package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._14_Hard_LC1095_FindinMountainArray;
+package _04BinarySearch_DSAHigh_SDMedium.Neetcode250._14_Hard_LC1095_FindinMountainArray.OlognO1_BinarySearchPlusPeakFinding;
 
-public class OlognO1_BinarySearchPlusPeakFinding {
-
-    /**
-     * // This is MountainArray's API interface.
-     * // You should not implement it, or speculate about its implementation
-     * interface MountainArray {
-     * public int get(int index);
-     * public int length();
-     * }
-     */
-
+public class Solution {
     public int findInMountainArray(int target, MountainArray mountainArr) {
         int n = mountainArr.length();
 
         // Step 1: Find peak index
         int left = 0;
         int right = n - 1;
-
-        while (left < right) {
+        int peak = -1;
+        while (left <= right) {
             int mid = left + (right - left) / 2;
-            if (mountainArr.get(mid) < mountainArr.get(mid + 1)) {
+            if (mid < n - 1 &&
+                    mountainArr.get(mid) < mountainArr.get(mid + 1)) {
                 left = mid + 1;
             } else {
-                right = mid;
+                peak = mid;
+                right = mid - 1;
             }
         }
-        int peak = left;
 
         // Step 2: Search in ascending part
         int ans = binarySearch(
@@ -43,7 +34,7 @@ public class OlognO1_BinarySearchPlusPeakFinding {
     }
 
     private int binarySearch(
-            MountainArray arr,
+            MountainArray mountainArr,
             int target,
             int left,
             int right,
@@ -51,21 +42,22 @@ public class OlognO1_BinarySearchPlusPeakFinding {
     ) {
         while (left <= right) {
             int mid = left + (right - left) / 2;
-            int value = arr.get(mid);
-            if (value == target) {
-                return mid;
-            }
+            int value = mountainArr.get(mid);
             if (ascending) {
                 if (value < target) {
                     left = mid + 1;
-                } else {
+                } else if (value > target){
                     right = mid - 1;
+                } else{
+                    return mid;
                 }
             } else {
                 if (value > target) {
                     left = mid + 1;
-                } else {
+                } else if((value < target)) {
                     right = mid - 1;
+                } else {
+                    return mid;
                 }
             }
         }
