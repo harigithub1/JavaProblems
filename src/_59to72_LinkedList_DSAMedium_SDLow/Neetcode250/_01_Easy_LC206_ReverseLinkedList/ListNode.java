@@ -3,7 +3,6 @@ package _59to72_LinkedList_DSAMedium_SDLow.Neetcode250._01_Easy_LC206_ReverseLin
 class ListNode {
     int val;
     ListNode next;
-
     ListNode(int val) {
         this.val = val;
     }
@@ -12,7 +11,7 @@ class ListNode {
 /**
  * In Java, a node usually looks like this
  *     int val;        // data
- *     TreeNode next;  // address of next node
+ *     ListNode next;  // address of next node
  *
  * 🖼 Visual Representation
  * Imagine this:
@@ -24,7 +23,7 @@ class ListNode {
  *
  * 🚶 How Do We Traverse a Linked List?
  * We start from the head and move forward.
- * TreeNode temp = head;
+ * ListNode temp = head;
  * while (temp != null) {
  *     System.out.println(temp.val);
  *     temp = temp.next;
