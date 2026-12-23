@@ -27,42 +27,38 @@ public class OlogMinMNO1_BinarySearchOnPartition {
             }
 
             // Boundary elements around partitions
-            // here we can write int maxLeft1 = nums1[partition1Idx - 1]; but it will result in arrayIndexOutOfBoundsException if partition1Idx is 0
+            // here we can write int maxLeft1Value = nums1[partition1Idx - 1]; but it will result in arrayIndexOutOfBoundsException if partition1Idx is 0
             // variable = (condition) ? valueIfTrue : valueIfFalse;
-            int maxLeft1 = (partition1Idx == 0)
+            int maxLeft1Value = (partition1Idx == 0)
                     ? Integer.MIN_VALUE
                     : nums1[partition1Idx - 1];
-            int minRight1 = (partition1Idx == m)
+            int minRight1Value = (partition1Idx == m)
                     ? Integer.MAX_VALUE
                     : nums1[partition1Idx];
-            int maxLeft2 = (partition2Idx == 0)
+            int maxLeft2Value = (partition2Idx == 0)
                     ? Integer.MIN_VALUE
                     : nums2[partition2Idx - 1];
-            int minRight2 = (partition2Idx == n)
+            int minRight2Value = (partition2Idx == n)
                     ? Integer.MAX_VALUE
                     : nums2[partition2Idx];
 
-            // Correct partition found
-            if (maxLeft1 <= minRight2 &&
-                    maxLeft2 <= minRight1) {
+            if (maxLeft1Value > minRight2Value) {
+                right = partition1Idx - 1;
+            } else if (maxLeft2Value > minRight1Value) {
+                left = partition1Idx + 1;
+            }
+            else if (maxLeft1Value <= minRight2Value &&
+                    maxLeft2Value <= minRight1Value) {
                 if ((m + n) % 2 == 1) {
                     // Odd total number of elements
-                    return Math.max(maxLeft1, maxLeft2);
+                    return Math.max(maxLeft1Value, maxLeft2Value);
                 } else {
                     // Even total number of elements
                     return (
-                            Math.max(maxLeft1, maxLeft2) +
-                                    (double) Math.min(minRight1, minRight2)
+                            (double) Math.max(maxLeft1Value, maxLeft2Value) +
+                                    (double) Math.min(minRight1Value, minRight2Value)
                     ) / 2.0;
                 }
-            }
-            // Move partition1Idx to the left
-            else if (maxLeft1 > minRight2) {
-                right = partition1Idx - 1;
-            }
-            // Move partition1Idx to the right
-            else {
-                left = partition1Idx + 1;
             }
         }
         return 0.0;
