@@ -5,14 +5,10 @@ public class Main {
         ListNode prevNode = null;
         ListNode currNode = head;
         while (currNode != null) {
-            //reversing
-            ListNode temp = currNode.next;
+            ListNode nextNode = currNode.next;
             currNode.next = prevNode;
             prevNode = currNode;
-
-            // Move currNode forward to the next node
-            // Similar to i++/j-- in string reverse algo
-            currNode = temp;
+            currNode = nextNode;
         }
         return prevNode;
     }
