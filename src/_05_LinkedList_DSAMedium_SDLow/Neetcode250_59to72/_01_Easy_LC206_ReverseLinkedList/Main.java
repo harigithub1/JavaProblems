@@ -1,17 +1,18 @@
 package _05_LinkedList_DSAMedium_SDLow.Neetcode250_59to72._01_Easy_LC206_ReverseLinkedList;
 
 public class Main {
-
     public static ListNode reverseList(ListNode head) {
         ListNode prevNode = null;
         ListNode currNode = head;
         while (currNode != null) {
-            //to preserve the address of the next pointer since currentnode.next will be pointed to previous node
-            ListNode nextNode = currNode.next;
             //reversing
+            ListNode temp = currNode.next;
             currNode.next = prevNode;
             prevNode = currNode;
-            currNode = nextNode;
+
+            // Move currNode forward to the next node
+            // Similar to i++/j-- in string reverse algo
+            currNode = temp;
         }
         return prevNode;
     }

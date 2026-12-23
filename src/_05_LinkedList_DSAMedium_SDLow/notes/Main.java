@@ -3,9 +3,10 @@ package _05_LinkedList_DSAMedium_SDLow.notes;
 public class Main {
     // Method to print the linked list
     public static void printList(ListNode head) {
-        while (head != null) {
-            System.out.print(head.val + " -> ");
-            head = head.next;
+        ListNode temp = head;
+        while (temp != null) {
+            System.out.print(temp.val + " -> ");
+            temp = temp.next;
         }
         System.out.println("null");
     }
