@@ -13,7 +13,6 @@ public class Main {
         return prevNode;
     }
 
-    // Helper function to print list
     public static void printList(ListNode head) {
         while (head != null) {
             System.out.print(head.val + " -> ");
